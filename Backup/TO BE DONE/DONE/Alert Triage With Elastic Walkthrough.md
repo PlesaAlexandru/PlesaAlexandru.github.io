@@ -31,7 +31,7 @@ When investigating multi-stage intrusions, a single log source rarely tells the 
 
 **Answer**: `1467`
 
-**Why?**
+**Why?**  
 Opening the `Alert Triage With Elastic` data view in Kibana Discover across the full incident window (`Jul 20, 2025 @ 03:40:50.836 - Jul 20, 2025 @ 05:35:29.130`) displays `Documents (1,467)` at the top of the table.
 
 ![](../../assets/Pasted%20image%2020261114180528.png)
@@ -41,7 +41,7 @@ Opening the `Alert Triage With Elastic` data view in Kibana Discover across the 
 
 **Answer**: `203.0.113.55`
 
-**Why?**
+**Why?**  
 Filtering with KQL for `_index:weblogs` returns `65` records. Clicking on the `client.ip` field on the left sidebar reveals that `100%` of those web requests came from `203.0.113.55`.
 
 ![](../../assets/Pasted%20image%2020261114180601.png)
@@ -51,7 +51,7 @@ Filtering with KQL for `_index:weblogs` returns `65` records. Clicking on the `c
 
 **Answer**: `/ecp/proxyLogon.ecp`
 
-**Why?**
+**Why?**  
 Querying `_index:weblogs and client.ip:203.0.113.55 and http.request.method:POST` isolates `3` `POST` requests, all targeting `/ecp/proxyLogon.ecp` (indicative of CVE-2021-26855 / Microsoft Exchange ProxyLogon exploitation).
 
 ![](../../assets/Pasted%20image%2020261114181723.png)
@@ -61,7 +61,7 @@ Querying `_index:weblogs and client.ip:203.0.113.55 and http.request.method:POST
 
 **Answer**: `python-requests/2.25.1`
 
-**Why?**
+**Why?**  
 Inspecting the `user.agent` field for those `3` `POST` records shows `python-requests/2.25.1` across `100%` of the events, confirming an automated Python exploit script was used.
 
 ![](../../assets/Pasted%20image%2020261114181908.png)
@@ -71,7 +71,7 @@ Inspecting the `user.agent` field for those `3` `POST` records shows `python-req
 
 **Answer**: `errorEE.aspx`
 
-**Why?**
+**Why?**  
 Filtering `_index:weblogs and client.ip:203.0.113.55 and cmd=` returns `20` command execution requests. Inspecting `url.path` shows every command being passed to `/errorEE.aspx?cmd=...`.
 
 ![](../../assets/Pasted%20image%2020261114182009.png)
@@ -81,7 +81,7 @@ Filtering `_index:weblogs and client.ip:203.0.113.55 and cmd=` returns `20` comm
 
 **Answer**: `hostname`
 
-**Why?**
+**Why?**  
 Checking the earliest web shell request at `Jul 20, 2025 @ 04:45:50.000` (`_index:weblogs and client.ip:203.0.113.55 and cmd=errorEE.aspx`) and expanding its `message` field shows `GET /errorEE.aspx?cmd=hostname`.
 
 ![](../../assets/Pasted%20image%2020261114182346.png)
@@ -92,7 +92,7 @@ Checking the earliest web shell request at `Jul 20, 2025 @ 04:45:50.000` (`_inde
 
 **Answer**: `17166`
 
-**Why?**
+**Why?**  
 Pivoting to Windows Security logs at `05:11:22` with `@timestamp >= "2025-07-20T05:11:22" and winlog.event_id:4624 and host.name:winserv2019.some.corp and winlog.event_data.TargetUserName:"Administrator"` returns a single logon event whose `winlog.record_id` is `17166`.
 
 ![](../../assets/Pasted%20image%2020261114182613.png)
@@ -102,7 +102,7 @@ Pivoting to Windows Security logs at `05:11:22` with `@timestamp >= "2025-07-20T
 
 **Answer**: `964`
 
-**Why?**
+**Why?**  
 Filtering for `@timestamp >= "2025-07-20T05:11:22" and winlog.event_id:1 and user.name:Administrator` at `Jul 20, 2025 @ 05:11:27.996` isolates the Sysmon process creation event.
 
 ![](../../assets/Pasted%20image%2020261114182657.png)
@@ -116,7 +116,7 @@ Inspecting the document fields shows `"process.pid": [ "964" ]` (with `"process.
 
 **Answer**: `4720`
 
-**Why?**
+**Why?**  
 Querying `winlog.channel:Security and winlog.task:User Account Management` returns `23` records across `3` accounts (`svc_backup`, `Administrator`, and `WINSERV2019$`).
 
 ![](../../assets/Pasted%20image%2020261114191024.png)
@@ -130,7 +130,7 @@ By filtering for the `Administrator` actor and `winlog.event_data.SamAccountName
 
 **Answer**: `svc_backup`
 
-**Why?**
+**Why?**  
 Inspecting `winlog.event_data.TargetUserName` inside that Event ID `4720` record confirms the newly created account is `svc_backup`.
 
 ![](../../assets/Pasted%20image%2020261114191837.png)
@@ -140,7 +140,7 @@ Inspecting `winlog.event_data.TargetUserName` inside that Event ID `4720` record
 
 **Answer**: `cmd.exe`
 
-**Why?**
+**Why?**  
 Filtering `@timestamp >= "2025-07-20T05:13:15" and process.parent.name:cmd.exe and user.name:Administrator` reveals three `net.exe` commands (`net localgroup "Server Operators" svc_backup /add`, `net localgroup "Remote Desktop Users" svc_backup /add`, and `net localgroup Administrators svc_backup /add`), all spawned by `process.parent.name` `cmd.exe`.
 
 ![](../../assets/Pasted%20image%2020261114192149.png)
@@ -150,7 +150,7 @@ Filtering `@timestamp >= "2025-07-20T05:13:15" and process.parent.name:cmd.exe a
 
 **Answer**: `17254`
 
-**Why?**
+**Why?**  
 Querying `@timestamp >= "2025-07-20T05:13:15" and winlog.event_id:4732` returns the three local group membership additions (`17245`, `17250`, and `17254`). Expanding the `05:13:28.091` document (`winlog.record_id: 17254`) confirms `Group Name: Administrators`.
 
 ![](../../assets/Pasted%20image%2020261114192655.png)
@@ -160,7 +160,7 @@ Querying `@timestamp >= "2025-07-20T05:13:15" and winlog.event_id:4732` returns 
 
 **Answer**: `dir /s /b C:\*.xml` (and `net group "Domain Admins" /domain` / `net localgroup Administrators`)
 
-**Why?**
+**Why?**  
 Filtering `@timestamp >= "2025-07-20T05:13:15" and event.module:powershell and event.code:"4104"` and adding `powershell.file.script_block_text` as a column reveals the attacker enumerating `net localgroup Administrators` (`6794`), `net group "Domain Admins" /domain` (`6796`), and searching the drive for XML files via `dir /s /b C:\*.xml` (`6798`).
 
 ![](../../assets/Pasted%20image%2020261114192835.png)
@@ -170,7 +170,7 @@ Filtering `@timestamp >= "2025-07-20T05:13:15" and event.module:powershell and e
 
 **Answer**: `finance_it_archive.rar`
 
-**Why?**
+**Why?**  
 Querying `process.name: "Rar.exe"` returns two Sysmon events at `05:17:55.918`. Inspecting the `CommandLine` field shows the attacker staging sensitive documents into a password-protected RAR archive:
 
 ```text

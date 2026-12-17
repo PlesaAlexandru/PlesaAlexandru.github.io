@@ -34,7 +34,7 @@ In this room we looked at the difference between client-side and server-side web
 **What class of attacks relies on exploiting the user's behavior or device?**  
 **Answer**: `Client-Side`
 
-**Why?**
+**Why?**  
 As highlighted in the text, client-side attacks rely on abusing weaknesses in user behavior or on the user's device, such as browser vulnerabilities or tricking users into unsafe actions.
 ![](../../assets/Pasted%20image%2020261105195528.png)
 ## Task 1.2
@@ -42,7 +42,7 @@ As highlighted in the text, client-side attacks rely on abusing weaknesses in us
 **What is the most common client-side attack?**  
 **Answer**: `XSS`
 
-**Why?**
+**Why?**  
 Under "Common Client-Side Attacks", Cross-Site Scripting (`XSS`) is listed as the most common client-side attack, where malicious scripts run inside a victim's browser.
 ![](../../assets/Pasted%20image%2020261105195543.png)
 ## Task 2.1
@@ -50,7 +50,7 @@ Under "Common Client-Side Attacks", Cross-Site Scripting (`XSS`) is listed as th
 **What class of attacks relies on exploiting vulnerabilities within web servers?**  
 **Answer**: `Server-Side`
 
-**Why?**
+**Why?**  
 Server-side attacks target the web application, server, or backend database directly, leaving a trail of evidence in server logs and network traffic.
 
 ![](../../assets/Pasted%20image%2020261105232256.png)
@@ -59,7 +59,7 @@ Server-side attacks target the web application, server, or backend database dire
 **Which server-side attack lets attackers abuse forms to dump database contents?**  
 **Answer**: `SQLi`
 
-**Why?**
+**Why?**  
 SQL Injection (`SQLi`) targets the database behind a website when user input is concatenated directly into SQL queries, allowing attackers to alter the query and dump or modify data.
 
 ![](../../assets/Pasted%20image%2020261105232342.png)
@@ -68,7 +68,7 @@ SQL Injection (`SQLi`) targets the database behind a website when user input is 
 **What is the attacker's User-Agent while performing the directory fuzz?**  
 **Answer**: `FFUF v2.1.0`
 
-**Why?**
+**Why?**  
 Opening `access.log`, the first 13 requests (`GET /social`, `/images`, `/manage`, `/adminpanel`, etc.) all show `"FFUF v2.1.0"` as the User-Agent string.
 
 ![](../../assets/Pasted%20image%2020261105232626.png)
@@ -78,7 +78,7 @@ Opening `access.log`, the first 13 requests (`GET /social`, `/images`, `/manage`
 **What is the name of the page on which the attacker performs a brute-force attack?**  
 **Answer**: `/login.php`
 
-**Why?**
+**Why?**  
 Right after the directory fuzzing in `access.log`, we see a flood of automated `GET` and `POST` requests targeting `/login.php` with the User-Agent `"Mozilla/5.0 (Hydra)"`.
 
 ![](../../assets/Pasted%20image%2020261105232729.png)
@@ -87,7 +87,7 @@ Right after the directory fuzzing in `access.log`, we see a flood of automated `
 **What is the complete, decoded SQLi payload the attacker uses on the /changeusername.php form?**  
 **Answer**: `%' OR '1'='1`
 
-**Why?**
+**Why?**  
 At line 38 of `access.log`, we see a `sqlmap/stable` request: `GET /account/changeusername.php?q=%25%27+OR+%271%27%3D%271`. Putting that URL-encoded parameter into CyberChef with `URL Decode` (and `Treat "+" as space` enabled) decodes it to `%' OR '1'='1`.
 ![](../../assets/Pasted%20image%2020261105232751.png)
 
@@ -97,7 +97,7 @@ At line 38 of `access.log`, we see a `sqlmap/stable` request: `GET /account/chan
 **What password does the attacker successfully identify in the brute-force attack?**  
 **Answer**: `astrongpassword123`
 
-**Why?**
+**Why?**  
 In `access.log` (line 33), we saw the successful login returned an HTTP `302` redirect. Filtering `traffic.pcap` in Wireshark with `http && http.response.code == 302` gives us packet `327`, and following the HTTP stream (`tcp.stream eq 32`) shows the `POST /login.php` body: `username=admin&password=astrongpassword123`.
 
 ![](../../assets/Pasted%20image%2020261105234059.png)
@@ -110,7 +110,7 @@ In `access.log` (line 33), we saw the successful login returned an HTTP `302` re
 **What is the flag the attacker found in the database using SQLi?**  
 **Answer**: `THM{dumped_the_db}`
 
-**Why?**
+**Why?**  
 Filtering by `http` in Wireshark and inspecting packet `442` (the `200 OK` response to `GET /account/changeusername.php?q=%25%27+OR+%271%27%3D%271` in frame `440`), we can read the dumped `users` table right in the HTML response body: `4 | flag | THM{dumped_the_db}`.
 
 ![](../../assets/Pasted%20image%2020261105235233.png)
@@ -122,7 +122,7 @@ Filtering by `http` in Wireshark and inspecting packet `442` (the `200 OK` respo
 **What do WAFs inspect and filter?**  
 **Answer**: `Web Requests`
 
-**Why?**
+**Why?**  
 WAFs act as gatekeepers in front of web applications by inspecting and filtering full incoming web request packets before they reach the server.
 
 ![](../../assets/Pasted%20image%2020261106001747.png)
@@ -132,7 +132,7 @@ WAFs act as gatekeepers in front of web applications by inspecting and filtering
 **Create a custom firewall rule to block any User-Agent that matches "BotTHM".**  
 **Answer**: `If User-Agent contains "BotTHM" then BLOCK`
 
-**Why?**
+**Why?**  
 Following the WAF rule example from the task (`If User-Agent contains "sqlmap" then BLOCK`), we replace `"sqlmap"` with `"BotTHM"` to block requests with that User-Agent.
 
 ![](../../assets/Pasted%20image%2020261106002055.png)

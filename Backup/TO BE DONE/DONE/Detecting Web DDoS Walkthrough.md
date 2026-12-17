@@ -32,7 +32,7 @@ In this room we covered how application-layer (Layer 7) DoS and DDoS attacks wor
 **What class of attack relies on disrupting the availability of a web service?**  
 **Answer**: `Denial-of-Service`
 
-**Why?**
+**Why?**  
 Denial-of-Service (`DoS`) attacks are designed to overwhelm a website or application with excessive traffic so legitimate users cannot access it.
 
 ![](../../assets/Pasted%20image%2020261107143917.png)
@@ -41,7 +41,7 @@ Denial-of-Service (`DoS`) attacks are designed to overwhelm a website or applica
 **What do we call the network of compromised machines that attackers use to launch DDoS attacks?**  
 **Answer**: `Botnet`
 
-**Why?**
+**Why?**  
 To scale up into a Distributed Denial-of-Service (`DDoS`) attack, attackers use a `botnet`, which is a network of malware-infected computers, IoT devices, and servers under their control.
 
 ![](../../assets/Pasted%20image%2020261107144017.png)
@@ -50,7 +50,7 @@ To scale up into a Distributed Denial-of-Service (`DDoS`) attack, attackers use 
 **Which attacker motive aims to make customers lose confidence in a company?**  
 **Answer**: `Reputational Damage`
 
-**Why?**
+**Why?**  
 Looking at the motives table, `Reputational Damage` is defined as causing customers to lose trust in a company (for example, crashing game servers on launch day).
 
 ![](../../assets/Pasted%20image%2020261107144519.png)
@@ -59,7 +59,7 @@ Looking at the motives table, `Reputational Damage` is defined as causing custom
 **Which motive most likely drove the 2023 DDoS attack against Microsoft?**  
 **Answer**: `Hacktivism`
 
-**Why?**
+**Why?**  
 In the "In the Wild" section, the 2023 Layer 7 DDoS attack that caused outages across Azure, OneDrive, and Outlook was claimed by the hacktivist group Anonymous Sudan, making the motive `Hacktivism` (disruption for social or political protest).
 
 ![](../../assets/Pasted%20image%2020261107144608.png)
@@ -70,7 +70,7 @@ In the "In the Wild" section, the 2023 Layer 7 DDoS attack that caused outages a
 **What is the attacker's IP address?**  
 **Answer**: `203.12.23.195`
 
-**Why?**
+**Why?**  
 Opening `access.log` on the Desktop, right after normal user requests from `192.168.1.5` and `192.168.1.10`, we see a massive flood of automated `curl/7.88.1` requests all coming from `203.12.23.195` at `01:59:08`.
 
 ![](../../assets/Pasted%20image%2020261107155720.png)
@@ -79,7 +79,7 @@ Opening `access.log` on the Desktop, right after normal user requests from `192.
 **Which page is repeatedly targeted by the attacker's requests?**  
 **Answer**: `/login`
 
-**Why?**
+**Why?**  
 In the same `access.log` screenshot, every request sent by `203.12.23.195` is a `GET /login HTTP/1.1` request.
 
 ![](../../assets/Pasted%20image%2020261107155720.png)
@@ -88,7 +88,7 @@ In the same `access.log` screenshot, every request sent by `203.12.23.195` is a 
 **After the attack, what error code do legitimate users receive?**  
 **Answer**: `503`
 
-**Why?**
+**Why?**  
 Scrolling down to the end of the flood in `access.log`, the server becomes overloaded and starts returning HTTP status code `503` (Service Unavailable) to both the attacker and legitimate internal users (`192.168.1.10` and `192.168.1.5`).
 
 ![](../../assets/Pasted%20image%2020261107155807.png)
@@ -97,7 +97,7 @@ Scrolling down to the end of the flood in `access.log`, the server becomes overl
 **What was the most frequently requested uri?**  
 **Answer**: `/search`
 
-**Why?**
+**Why?**  
 Querying `index="main"` in Splunk over `All time` and checking the `uri` field on the left panel shows `/search` at the top with `2,068` requests (`81.804%` of all events).
 
 ![](../../assets/Pasted%20image%2020261107160202.png)
@@ -106,7 +106,7 @@ Querying `index="main"` in Splunk over `All time` and checking the `uri` field o
 **Which clientip made the most requests to the target uri?**  
 **Answer**: `203.0.113.7`
 
-**Why?**
+**Why?**  
 Filtering by `index="main" uri="/search"` and clicking on `clientip` shows `203.0.113.7` as the top value with `50` requests.
 
 ![](../../assets/Pasted%20image%2020261107160318.png)
@@ -115,7 +115,7 @@ Filtering by `index="main" uri="/search"` and clicking on `clientip` shows `203.
 **How many IP addresses were part of the botnet that attacked your website?**  
 **Answer**: `60`
 
-**Why?**
+**Why?**  
 Looking at the header of the `clientip` field summary for `index="main" uri="/search"`, Splunk reports `60 Values, 100% of events` across the `203.0.113.0/24` range.
 ![](../../assets/Pasted%20image%2020261107160516.png)
 
@@ -124,7 +124,7 @@ Looking at the header of the `clientip` field summary for `index="main" uri="/se
 **Which useragent was most commonly used by the attacking traffic?**  
 **Answer**: `Java/1.8.0_181`
 
-**Why?**
+**Why?**  
 Clicking on the `useragent` field for the `/search` traffic shows `Java/1.8.0_181` in first place with `135` events (`6.528%`), followed by `python-requests/2.25.1` and `CustomAgent/1.0`.
 
 ![](../../assets/Pasted%20image%2020261107160539.png)
@@ -133,7 +133,7 @@ Clicking on the `useragent` field for the `/search` traffic shows `Java/1.8.0_18
 **Use the timechart command to visualize the requests. What is the peak number of requests made per second during the attack?**  
 **Answer**: `207`
 
-**Why?**
+**Why?**  
 We run the query `index="main" uri="/search" | timechart span=1sec count by uri limit=5` and switch to the `Visualization` tab, where the line chart peaks at `207` requests per second.
 
 ![](../../assets/Pasted%20image%2020261107160824.png)
@@ -144,7 +144,7 @@ We run the query `index="main" uri="/search" | timechart span=1sec count by uri 
 **Which legitimate (non-attacking) clientip received the first 503 response status post-attack?**  
 **Answer**: `10.10.0.27`
 
-**Why?**
+**Why?**  
 Searching `index="main" "503"` (or `status=503 clientip!="203.0.113.*"`) and looking at the earliest legitimate `10.10.0.x` event at `13:13:02` (`9/3/25 1:13:02.000 PM`) shows `10.10.0.27` receiving a `503` on `GET /contact HTTP/1.1`.
 
 ![](../../assets/Pasted%20image%2020261107161016.png)
@@ -155,7 +155,7 @@ Searching `index="main" "503"` (or `status=503 clientip!="203.0.113.*"`) and loo
 **What type of security challenge blocks bots by asking users to solve a simple puzzle?**  
 **Answer**: `CAPTCHA`
 
-**Why?**
+**Why?**  
 Under the "Challenges" section, a `CAPTCHA` requires the user to solve a small puzzle (like clicking images or checking a box) before granting access, which blocks or slows down automated bots.
 
 ![](../../assets/Pasted%20image%2020261107161251.png)
@@ -165,7 +165,7 @@ Under the "Challenges" section, a `CAPTCHA` requires the user to solve a small p
 **Which CDN feature spreads traffic across multiple servers to prevent overload?**  
 **Answer**: `load-balancing`
 
-**Why?**
+**Why?**  
 As highlighted in the Content Delivery Network (CDN) section, CDNs provide `load-balancing` to distribute incoming traffic across multiple servers so no single server gets overloaded.
 
 ![](../../assets/Pasted%20image%2020261107161512.png)

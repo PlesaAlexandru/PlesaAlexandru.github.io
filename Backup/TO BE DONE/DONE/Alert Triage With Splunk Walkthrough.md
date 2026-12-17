@@ -32,7 +32,7 @@ Alert triage is one of the primary responsibilities of a SOC analyst: taking an 
 
 **Answer**: `500`
 
-**Why?**
+**Why?**  
 In the Linux Initial Access investigation (`index=linux-alert`), we extract the targeted usernames and actions from the `sshd` logs coming from `10.10.242.248` and aggregate them by `username`:
 
 ```spl
@@ -52,7 +52,7 @@ The statistics table shows `500` failed SSH login attempts against `john.smith`.
 
 **Answer**: `5`
 
-**Why?**
+**Why?**  
 Grouping the failed password attempts for `john.smith` into 1-minute buckets (`bin span=1m _time`) shows the brute-force traffic starting at `09:01:00` and ending at `09:06:00`, spanning `5` minutes.
 
 ![](../../assets/Pasted%20image%2020261114142206.png)
@@ -62,7 +62,7 @@ Grouping the failed password attempts for `john.smith` into 1-minute buckets (`b
 
 **Answer**: `root`
 
-**Why?**
+**Why?**  
 Querying `index="linux-alert" ("sudo:" OR "COMMAND=")` and tabulating the original and target users reveals `john.smith` running `COMMAND=/usr/bin/su` as `USER=root` at `09:11:28`, opening a `root(uid=0)` session.
 
 ![](../../assets/Pasted%20image%2020261114142838.png)
@@ -72,7 +72,7 @@ Querying `index="linux-alert" ("sudo:" OR "COMMAND=")` and tabulating the origin
 
 **Answer**: `system-utm`
 
-**Why?**
+**Why?**  
 Both the sudo command table above and a direct filter for `index="linux-alert" COMMAND=*adduser*` show the attacker executing `/usr/sbin/adduser system-utm` at `09:12:10` to establish a backdoor account.
 
 ![](../../assets/Pasted%20image%2020261114142922.png)
@@ -82,7 +82,7 @@ Both the sudo command table above and a direct filter for `index="linux-alert" C
 
 **Answer**: `5816`
 
-**Why?**
+**Why?**  
 Moving to the Windows persistence alert (`index=win-alert`), we filter for Sysmon process creation events (`EventCode=1`) referencing the scheduled task `AssessmentTaskOne`. Expanding the event fields shows `schtasks.exe` running under `ProcessId` `5816`.
 
 ![](../../assets/Pasted%20image%2020261114143233.png)
@@ -92,7 +92,7 @@ Moving to the Windows persistence alert (`index=win-alert`), we filter for Sysmo
 
 **Answer**: `cmd.exe`
 
-**Why?**
+**Why?**  
 Scrolling down to the parent process fields of the same Sysmon Event ID 1 record shows `ParentImage: C:\Windows\System32\cmd.exe` (`ParentProcessId: 4128`).
 
 ![](../../assets/Pasted%20image%2020261114143304.png)
@@ -102,7 +102,7 @@ Scrolling down to the parent process fields of the same Sysmon Event ID 1 record
 
 **Answer**: `Administrators`
 
-**Why?**
+**Why?**  
 Tabulating `_time ComputerName user_name Group_Name` across `index=win-alert` shows local group membership enumeration targeting the `Administrators` group alongside `oliver.thompson`.
 
 ![](../../assets/Pasted%20image%2020261114144056.png)
@@ -112,7 +112,7 @@ Tabulating `_time ComputerName user_name Group_Name` across `index=win-alert` sh
 
 **Answer**: `DEV-QA-SERVER`
 
-**Why?**
+**Why?**  
 First, checking failed logons (`EventCode=4625`) on `host=WIN-H015` shows failed network logon attempts (`Logon Type: 3`) for `oliver.thompson` with `Account Domain: DEV-QA-SERVER`.
 
 ![](../../assets/Pasted%20image%2020261114145032.png)
@@ -126,7 +126,7 @@ Since Event ID 4625 only proves a failed attempt, we verify whether the login wa
 
 **Answer**: `2025-09-14 21:20:27`
 
-**Why?**
+**Why?**  
 In the web server investigation (`index=web-alert`), we filter for requests from `171.251.232.40` with `useragent="Mozilla/5.0 (Hydra)"` and sort in ascending chronological order (`sort + _time`). The earliest request targeting `/wp-login.php` occurs at `2025-09-14 21:20:27`.
 
 ![](../../assets/Pasted%20image%2020261114145456.png)
@@ -136,7 +136,7 @@ In the web server investigation (`index=web-alert`), we filter for requests from
 
 **Answer**: `158`
 
-**Why?**
+**Why?**  
 Adding `method=POST` to the Hydra query (`index=web-alert 171.251.232.40 useragent="Mozilla/5.0 (Hydra)" method=POST | sort + _time`) isolates the actual credential submission requests, returning `158` events out of the `316` total Hydra requests.
 
 ![](../../assets/Pasted%20image%2020261114145735.png)
@@ -146,7 +146,7 @@ Adding `method=POST` to the Hydra query (`index=web-alert 171.251.232.40 userage
 
 **Answer**: `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36`
 
-**Why?**
+**Why?**  
 Querying all traffic from `171.251.232.40` (`index=web-alert 171.251.232.40`) reveals `340` total events, including requests referencing the `b374k.php` web shell inside the WordPress theme editor.
 
 ![](../../assets/Pasted%20image%2020261114145834.png)
@@ -164,7 +164,7 @@ Tabulating those `24` browser events confirms this User-Agent was used to log in
 
 **Answer**: `4`
 
-**Why?**
+**Why?**  
 Filtering the attacker's browser traffic reveals `4` matching requests in the session.
 
 ![](../../assets/Pasted%20image%2020261114150214.png)

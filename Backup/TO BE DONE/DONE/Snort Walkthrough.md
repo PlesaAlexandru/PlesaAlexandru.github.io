@@ -33,7 +33,7 @@ In this room we went through the basics of IDS/IPS systems and practiced using S
 **Navigate to the Task-Exercises folder and run the command "sudo ./.easy.sh" and write the output.**  
 **Answer**: `Too Easy!`
 
-**Why?**
+**Why?**  
 Go to `~/Desktop/Task-Exercises` in the terminal and run `sudo ./.easy.sh`, which prints `Too Easy!`.
 ![](../../assets/Pasted%20image%2020261104152054.png)
 
@@ -42,7 +42,7 @@ Go to `~/Desktop/Task-Exercises` in the terminal and run `sudo ./.easy.sh`, whic
 **Which IDS/IPS type can help you to stop the threats on a local machine?**  
 **Answer**: `HIPS`
 
-**Why?**
+**Why?**  
 **Host-based Intrusion Prevention System (HIPS)** protects traffic on a single endpoint device and stops the connection if a signature is matched.
 ![](../../assets/Pasted%20image%2020261104154517.png)
 ## Task 1.3
@@ -50,7 +50,7 @@ Go to `~/Desktop/Task-Exercises` in the terminal and run `sudo ./.easy.sh`, whic
 **Which IDS/IPS type can help you to detect the threats on a local network?**  
 **Answer**: `NIDS`
 
-**Why?**
+**Why?**  
 **Network Intrusion Detection System (NIDS)** monitors traffic across the whole network subnet and creates an alert when a signature is identified.
 ![](../../assets/Pasted%20image%2020261104154601.png)
 
@@ -59,7 +59,7 @@ Go to `~/Desktop/Task-Exercises` in the terminal and run `sudo ./.easy.sh`, whic
 **Which IDS/IPS type can help you to detect the threats on a local machine?**  
 **Answer**: `HIDS`
 
-**Why?**
+**Why?**  
 **Host-based Intrusion Detection System (HIDS)** monitors traffic on a single endpoint device and generates an alert if a signature is matched.
 ![](../../assets/Pasted%20image%2020261104154629.png)
 ## Task 1.5
@@ -67,7 +67,7 @@ Go to `~/Desktop/Task-Exercises` in the terminal and run `sudo ./.easy.sh`, whic
 **Which IDS/IPS type can help you to stop the threats on a local network?**  
 **Answer**: `NIPS`
 
-**Why?**
+**Why?**  
 **Network Intrusion Prevention System (NIPS)** monitors traffic across the whole subnet and terminates the connection if a signature is identified.
 ![](../../assets/Pasted%20image%2020261104154647.png)
 ## Task 2.1
@@ -83,7 +83,7 @@ Go to `~/Desktop/Task-Exercises` in the terminal and run `sudo ./.easy.sh`, whic
 **According to the official description, what kind of NIPS is it?**  
 **Answer**: `full-blown`
 
-**Why?**
+**Why?**  
 From the official Snort quote in the lesson, Snort can be used as a packet sniffer, a packet logger, or a `full-blown` network intrusion prevention system.
 ![](../../assets/Pasted%20image%2020261104154930.png)
 ## Task 2.3
@@ -91,7 +91,7 @@ From the official Snort quote in the lesson, Snort can be used as a packet sniff
 **NBA training period is also known as ...**  
 **Answer**: `baselining`
 
-**Why?**
+**Why?**  
 Behaviour-based systems need a training period, also called `"baselining"`, to learn what normal traffic looks like so they can spot malicious anomalies.
 ![](../../assets/Pasted%20image%2020261104154953.png)
 ## Task 3.1
@@ -99,7 +99,7 @@ Behaviour-based systems need a training period, also called `"baselining"`, to l
 **Run the Snort instance and check the build number.**  
 **Answer**: `149`
 
-**Why?**
+**Why?**  
 Running `snort -V` prints the version info: `Version 2.9.7.0 GRE (Build 149)`.
 ![](../../assets/Pasted%20image%2020261104155400.png)
 ## Task 3.2
@@ -107,7 +107,7 @@ Running `snort -V` prints the version info: `Version 2.9.7.0 GRE (Build 149)`.
 **Test the current instance with "/etc/snort/snort.conf" file and check how many rules are loaded with the current build.**  
 **Answer**: `4151`
 
-**Why?**
+**Why?**  
 We test the config file using `sudo snort -c /etc/snort/snort.conf -T`.
 ![](../../assets/Pasted%20image%2020261104155749.png)
 Scrolling to the rule summary shows `4151 Snort rules read`.
@@ -117,7 +117,7 @@ Scrolling to the rule summary shows `4151 Snort rules read`.
 **Test the current instance with "/etc/snort/snortv2.conf" file and check how many rules are loaded with the current build.**  
 **Answer**: `1`
 
-**Why?**
+**Why?**  
 We run `sudo snort -c /etc/snort/snortv2.conf -T` to test `snortv2.conf`.
 ![](../../assets/Pasted%20image%2020261104155833.png)
 
@@ -129,7 +129,7 @@ Under `Initializing rule chains...` it shows `1 Snort rules read`.
 **Navigate to the TASK-6 folder. Use the given commands to create a log file in ASCII mode and feed it with the "traffic-generator.sh" file. What is the source port used to connect port 53?**  
 **Answer**: `3009`
 
-**Why?**
+**Why?**  
 After starting Snort in ASCII logger mode (`sudo snort -dev -K ASCII -l .`) inside `TASK-6` and running `sudo ./traffic-generator.sh`, we can see the DNS request `145.254.160.237.3009 > 145.253.2.203.53`, so the source port connecting to port `53` is `3009`.
 ![](../../assets/Pasted%20image%2020261104162212.png)
 ## Task 4.2
@@ -137,7 +137,7 @@ After starting Snort in ASCII logger mode (`sudo snort -dev -K ASCII -l .`) insi
 **Read the snort.log file with Snort; what is the IP ID of the 10th packet?**  
 **Answer**: `49313`
 
-**Why?**
+**Why?**  
 In `TASK-6`, we read the first 10 packets from the log file with `snort -r snort.log.1640048004 -n 10`.
 ![](../../assets/Pasted%20image%2020261104162322.png)
 
@@ -149,7 +149,7 @@ Looking at the 10th packet (`65.208.228.223:80 -> 145.254.160.237:3372`) gives `
 **Read the "snort.log.1640048004" file with Snort; what is the referer of the 4th packet?**  
 **Answer**: `http://www.ethereal.com/development.html`
 
-**Why?**
+**Why?**  
 We run `snort -r snort.log.1640048004 -n 4 -X` to see the hex and ASCII dump of the 4th packet.
 ![](../../assets/Pasted%20image%2020261104162805.png)
 
@@ -160,7 +160,7 @@ At the bottom right of the ASCII output, we can see `Referer: http://www.etherea
 **Read the "snort.log.1640048004" file with Snort; what is the Ack number of the 8th packet?**  
 **Answer**: `0x38AFFFF3`
 
-**Why?**
+**Why?**  
 We read the first 8 packets with `snort -r snort.log.1640048004 -n 8`.
 ![](../../assets/Pasted%20image%2020261104163133.png)
 
@@ -172,7 +172,7 @@ In the 8th packet details, the Ack number is `Ack: 0x38AFFFF3`.
 **Read the "snort.log.1640048004" file with Snort; what is the number of the "TCP port 80" packets?**  
 **Answer**: `41`
 
-**Why?**
+**Why?**  
 We filter the log file for TCP port 80 with `snort -r snort.log.1640048004 'tcp and port 80'`.
 ![](../../assets/Pasted%20image%2020261104163324.png)
 
@@ -183,7 +183,7 @@ At the bottom of the breakdown summary, `Total:` is `41`.
 **Navigate to the TASK-7 folder. Use the "/etc/snort/snort.conf" file and run Snort in full alert mode, then feed it with the "TASK-7 Exercise" in the "traffic-generator.sh" file. Wait until the traffic stops, then stop the Snort instance. Now analyse the output summary; what is the number of the detected HTTP GET methods?**  
 **Answer**: `2`
 
-**Why?**
+**Why?**  
 In `TASK-7`, we start Snort in full alert mode: `sudo snort -c /etc/snort/snort.conf -A full -l .`.
 ![](../../assets/Pasted%20image%2020261105011537.png)
 
@@ -206,7 +206,7 @@ After stopping Snort (`Ctrl+C`), looking under `HTTP Inspect - encodings` shows 
 **Investigate the mx-1.pcap file with the default configuration file. What is the number of the generated alerts?**  
 **Answer**: `170`
 
-**Why?**
+**Why?**  
 In `TASK-8`, we run `sudo snort -c /etc/snort/snort.conf -A full -l . -r mx-1.pcap`.
 ![](../../assets/Pasted%20image%2020261105012746.png)
 
@@ -218,7 +218,7 @@ Under `Action Stats`, it shows `Alerts: 170`.
 **Keep reading the output. How many TCP Segments are Queued?**  
 **Answer**: `18`
 
-**Why?**
+**Why?**  
 Under `Stream statistics` in the `mx-1.pcap` output, we see `TCP Segments Queued: 18`.
 
 
@@ -229,7 +229,7 @@ Under `Stream statistics` in the `mx-1.pcap` output, we see `TCP Segments Queued
 **Keep reading the output. How many "HTTP response headers" were extracted?**  
 **Answer**: `3`
 
-**Why?**
+**Why?**  
 Under `HTTP Inspect - encodings` in the same output, `HTTP response Headers extracted:` is `3`.
 ![](../../assets/Pasted%20image%2020261105013030.png)
 
@@ -238,7 +238,7 @@ Under `HTTP Inspect - encodings` in the same output, `HTTP response Headers extr
 **Investigate the mx-1.pcap file with the second configuration file. What is the number of the generated alerts?**  
 **Answer**: `68`
 
-**Why?**
+**Why?**  
 Running `sudo snort -c /etc/snort/snortv2.conf -A full -l . -r mx-1.pcap` with `snortv2.conf` gives `Alerts: 68` under `Action Stats`.
 ![](../../assets/Pasted%20image%2020261105013100.png)
 ## Task 6.5
@@ -246,7 +246,7 @@ Running `sudo snort -c /etc/snort/snortv2.conf -A full -l . -r mx-1.pcap` with `
 **Investigate the mx-2.pcap file with the default configuration file. What is the number of the generated alerts?**  
 **Answer**: `340`
 
-**Why?**
+**Why?**  
 Running `sudo snort -c /etc/snort/snort.conf -A full -l . -r mx-2.pcap` gives `Alerts: 340` under `Action Stats`.
 ![](../../assets/Pasted%20image%2020261105013153.png)
 
@@ -256,7 +256,7 @@ Running `sudo snort -c /etc/snort/snort.conf -A full -l . -r mx-2.pcap` gives `A
 **Keep reading the output. What is the number of the detected TCP packets?**  
 **Answer**: `82`
 
-**Why?**
+**Why?**  
 In the `Breakdown by protocol` section for `mx-2.pcap`, `TCP:` is `82`.
 ![](../../assets/Pasted%20image%2020261105013524.png)
 ## Task 6.7
@@ -264,7 +264,7 @@ In the `Breakdown by protocol` section for `mx-2.pcap`, `TCP:` is `82`.
 **Investigate the mx-2.pcap and mx-3.pcap files with the default configuration file. What is the number of the generated alerts?**  
 **Answer**: `1020`
 
-**Why?**
+**Why?**  
 Running both PCAPs with `--pcap-list="mx-2.pcap mx-3.pcap"` (`sudo snort -c /etc/snort/snort.conf -A full -l . --pcap-list="mx-2.pcap mx-3.pcap"`) gives `Alerts: 1020`.
 ![](../../assets/Pasted%20image%2020261105013606.png)
 
@@ -273,7 +273,7 @@ Running both PCAPs with `--pcap-list="mx-2.pcap mx-3.pcap"` (`sudo snort -c /etc
 **Use "task9.pcap". Write a rule to filter IP ID "35369" and run it against the given pcap file. What is the request name of the detected packet?**  
 **Answer**: `TIMESTAMP REQUEST`
 
-**Why?**
+**Why?**  
 In `TASK-9`, we open `local.rules`, add rules to check `id:35369;` for TCP, ICMP, and UDP, and run `snort -c local.rules -A full -l . -r task9.pcap`.
 ![](../../assets/Pasted%20image%2020261105014422.png)
 
@@ -289,7 +289,7 @@ It generates `1` alert, and opening the `alert` file shows `TIMESTAMP REQUEST`.
 **Create a rule to filter packets with Syn flag and run it against the given pcap file. What is the number of detected packets?**  
 **Answer**: `1`
 
-**Why?**
+**Why?**  
 We comment out the old rules in `local.rules`, add `alert tcp any any <> any any (msg: "SYN Request"; flags:S; sid: 100001; rev:1;)`, and run `snort -c local.rules -A full -l . -r task9.pcap`. It returns `Alerts: 1`.
 ![](../../assets/Pasted%20image%2020261105015128.png)
 
@@ -303,7 +303,7 @@ We comment out the old rules in `local.rules`, add `alert tcp any any <> any any
 **Clear the previous log and alarm files and deactivate/comment out the old rule. Write a rule to filter packets with Push-Ack flags and run it against the given pcap file. What is the number of detected packets?**  
 **Answer**: `216`
 
-**Why?**
+**Why?**  
 We comment out the SYN rule, add `alert tcp any any <> any any (msg: "Push-Ack Request"; flags:P,A; sid: 100001; rev:1;)`, and run Snort on `task9.pcap`, which gives `Alerts: 216`.
 ![](../../assets/Pasted%20image%2020261105015754.png)
 
@@ -314,7 +314,7 @@ We comment out the SYN rule, add `alert tcp any any <> any any (msg: "Push-Ack R
 **Clear the previous log and alarm files and deactivate/comment out the old rule. Create a rule to filter packets with the same source and destination IP and run it against the given pcap file. What is the number of detected packets?**  
 **Answer**: `10`
 
-**Why?**
+**Why?**  
 Testing `sameip;` on UDP first (`alert udp any any <> any any (msg: "SAME-IP TEST"; sameip; sid: 100001; rev:1;)`) catches `7` UDP packets, and adding a rule for `tcp` (or `ip`) catches the other `3` TCP packets, giving `10` packets in total.
 ![](../../assets/Pasted%20image%2020261105020058.png)
 
@@ -325,7 +325,7 @@ Testing `sameip;` on UDP first (`alert udp any any <> any any (msg: "SAME-IP TES
 **Case Example - An analyst modified an existing rule successfully. Which rule option must the analyst change after the implementation?**  
 **Answer**: `rev`
 
-**Why?**
+**Why?**  
 The `rev` option tracks how many times a rule was modified (`rev:1;`), so it should be updated whenever a rule is changed.
 ![](../../assets/Pasted%20image%2020261105020205.png)
 

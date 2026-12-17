@@ -30,7 +30,7 @@ In this room, we explore the foundations of **Cyber Threat Intelligence (CTI)**,
 
 **Answer**: `Cyber Threat Intelligence`
 
-**Why?**
+**Why?**  
 As shown in the glossary popup, **CTI** stands for **Cyber Threat Intelligence**, which is evidence-based knowledge about adversaries, including their indicators, tactics, motivations, and actionable advice against them.
 
 ![](../../assets/Pasted%20image%2020261111160107.png)
@@ -40,7 +40,7 @@ As shown in the glossary popup, **CTI** stands for **Cyber Threat Intelligence**
 
 **Answer**: `Technical Intel`
 
-**Why?**
+**Why?**  
 In the **Threat Intelligence Classifications** breakdown, atomic indicators and artifacts related to an attack, such as malicious IP addresses and file hashes, fall under **Technical intel**.
 
 ![](../../assets/Pasted%20image%2020261111171730.png)
@@ -50,7 +50,7 @@ In the **Threat Intelligence Classifications** breakdown, atomic indicators and 
 
 **Answer**: `Processing`
 
-**Why?**
+**Why?**  
 In **Step 3: Processing - Normalising and Correlating the Data**, raw threat feeds from different sources are normalized into a consistent format, deduplicated, correlated, tagged with TLP labels, and converted into actionable files like firewall blocklists or YARA rules.
 
 ![](../../assets/Pasted%20image%2020261111201342.png)
@@ -60,7 +60,7 @@ In **Step 3: Processing - Normalising and Correlating the Data**, raw threat fee
 
 **Answer**: `Direction`
 
-**Why?**
+**Why?**  
 In **Step 1: Direction - Defining the Mission**, the CTI team defines the primary assets, business risks, available controls, and measurable intelligence questions (`Q1`, `Q2`) that will steer subsequent data collection and analysis.
 
 ![](../../assets/Pasted%20image%2020261111201448.png)
@@ -70,7 +70,7 @@ In **Step 1: Direction - Defining the Mission**, the CTI team defines the primar
 
 **Answer**: `Collection and Channel`
 
-**Why?**
+**Why?**  
 In the **Sharing and Processing Intel** section, `TAXII` (Trusted Automated eXchange of Indicator Information) supports two sharing models: **Collection** (where threat intel is collected and hosted by a producer for pull requests) and **Channel** (where threat intel is published to subscribers from a central server).
 
 ![](../../assets/Pasted%20image%2020261111210758.png)
@@ -80,7 +80,7 @@ In the **Sharing and Processing Intel** section, `TAXII` (Trusted Automated eXch
 
 **Answer**: `Actions on Objectives`
 
-**Why?**
+**Why?**  
 Looking at the Cyber Kill Chain table, fulfilling the intended goals of the attack, such as financial gain, corporate espionage, ransomware encryption, and data exfiltration, takes place during the final **Actions on Objectives** phase.
 
 ![](../../assets/Pasted%20image%2020261111210904.png)
@@ -90,7 +90,7 @@ Looking at the Cyber Kill Chain table, fulfilling the intended goals of the atta
 
 **Answer**: `vipivillain@badbank.com`
 
-**Why?**
+**Why?**  
 Opening the SIEM dashboard in **The Scenario** (`https://siem.internal`) and reviewing the **Alerts** table at `Jun 12th 2025 at 08:40`, we see the event `Email received by John Doe from vipivillain@badbank.com`.
 
 ![](../../assets/Pasted%20image%2020261111211003.png)
@@ -102,7 +102,7 @@ Opening the SIEM dashboard in **The Scenario** (`https://siem.internal`) and rev
 
 **Answer**: `flbpfuh.exe`
 
-**Why?**
+**Why?**  
 One minute after the phishing email arrived (`Jun 12th 2025 at 08:41`), the SIEM recorded `File download initiated by John Doe. File name: flbpfuh.exe`.
 
 ![](../../assets/Pasted%20image%2020261111211019.png)
@@ -112,7 +112,7 @@ One minute after the phishing email arrived (`Jun 12th 2025 at 08:41`), the SIEM
 
 **Answer**: `THM{NOW_I_CAN_CTI}`
 
-**Why?**
+**Why?**  
 Filling in each field of the threat intelligence flowchart at the bottom of the scenario based on the SIEM alerts:
 - **Threat Actor Extraction IP Address?**: `91.185.23.222`
 - **Threat Actor Email Address?**: `vipivillain@badbank.com`

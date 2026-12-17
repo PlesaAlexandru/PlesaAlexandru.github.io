@@ -32,7 +32,7 @@ In this room we looked at a Man-in-the-Middle (MITM) attack in Wireshark (`netwo
 **How many ARP packets from the gateway MAC Address were observed?**  
 **Answer**: `10`
 
-**Why?**
+**Why?**  
 To see the normal ARP traffic coming from the gateway (`192.168.10.1` with MAC `02:aa:bb:cc:00:01`), we use the filter:
 `arp && arp.src.proto_ipv4 == 192.168.10.1 && eth.src == 02:aa:bb:cc:00:01`
 Looking at the bottom right (`Displayed: 10`), there are `10` ARP packets from the real gateway MAC.
@@ -46,7 +46,7 @@ Looking at the bottom right (`Displayed: 10`), there are `10` ARP packets from t
 **What MAC address was used by the attacker to impersonate the gateway?**  
 **Answer**: `02:fe:fe:fe:55:55`
 
-**Why?**
+**Why?**  
 To spot IP-to-MAC conflicts from ARP spoofing, we can use Wireshark's duplicate address filter:
 `arp.duplicate-address-detected || arp.duplicate-address-frame`
 Clicking on packet `258` shows a yellow warning at the bottom: `[Duplicate IP address detected for 192.168.10.1 (02:fe:fe:fe:55:55) - also in use by 02:aa:bb:cc:00:01]`. Also, under `Ethernet II` -> `Source`, the `LG bit` is set to `1` (`Locally administered address, this is NOT the factory default`), which tells us `02:fe:fe:fe:55:55` is a spoofed MAC address pretending to be `192.168.10.1`.
@@ -59,7 +59,7 @@ Clicking on packet `258` shows a yellow warning at the bottom: `[Duplicate IP ad
 **How many Gratuitous ARP replies were observed for 192.168.10.1?**  
 **Answer**: `2`
 
-**Why?**
+**Why?**  
 We can filter for Gratuitous ARP packets for `192.168.10.1` with:
 `arp.isgratuitous && arp.src.proto_ipv4 == 192.168.10.1`
 It returns `2` broadcast packets (packets `1` and `116`).
@@ -72,7 +72,7 @@ It returns `2` broadcast packets (packets `1` and `116`).
 **How many unique MAC addresses claimed the same IP (192.168.10.1)?**  
 **Answer**: `2`
 
-**Why?**
+**Why?**  
 Filtering for all ARP replies (`arp.opcode == 2`) that claim the IP `192.168.10.1`:
 `arp.opcode == 2 && arp.src.proto_ipv4 == 192.168.10.1`
 gives `24` packets. Looking at the `Source` column, we can see `2` different MAC addresses claiming `192.168.10.1`: the real gateway (`02:aa:bb:cc:00:01`) and the attacker (`02:fe:fe:fe:55:55`).
@@ -84,7 +84,7 @@ gives `24` packets. Looking at the `Source` column, we can see `2` different MAC
 **How many ARP spoofing packets were observed in total from the attacker?**  
 **Answer**: `14`
 
-**Why?**
+**Why?**  
 Using `arp.duplicate-address-detected || arp.duplicate-address-frame` (or `arp.opcode == 2 && arp.src.proto_ipv4 == 192.168.10.1 && eth.src == 02:fe:fe:fe:55:55`) filters only the fake ARP replies sent by `02:fe:fe:fe:55:55`. At the bottom right we can see `Displayed: 14`.
 ![](../../assets/Pasted%20image%2020261104144640.png)
 ## Task 2.1
@@ -102,7 +102,7 @@ The bottom bar shows `211` displayed packets.
 **How many DNS requests were observed from the IPs other than 8.8.8.8?**  
 **Answer**: `2`
 
-**Why?**
+**Why?**  
 Normal DNS replies come from `8.8.8.8`, so we exclude `8.8.8.8` from the source IP:
 `dns.flags.response == 1 && ip.src != 8.8.8.8 && dns.qry.name == "corp-login.acme-corp.local"`
 This leaves `2` packets (packets `1124` and `2239`) coming from `192.168.10.55`. If we check the `Ethernet II` tab, the source MAC is `02:fe:fe:fe:55:55`, which is the same attacker from the ARP spoofing tasks.
@@ -113,7 +113,7 @@ This leaves `2` packets (packets `1124` and `2239`) coming from `192.168.10.55`.
 **What IP did the attacker's forged DNS response return for the domain?**  
 **Answer**: `192.168.10.55`
 
-**Why?**
+**Why?**  
 Looking at the `Info` column for those two packets (`1124` and `2239`), the response says `A corp-login.acme-corp.local A 192.168.10.55`, sending the victim to the attacker's own IP `192.168.10.55`.
 ![](../../assets/Pasted%20image%2020261104145817.png)
 
@@ -123,7 +123,7 @@ Looking at the `Info` column for those two packets (`1124` and `2239`), the resp
 **How many POST requests were observed for our domain corp-login.acme-corp.local?**  
 **Answer**: `1`
 
-**Why?**
+**Why?**  
 After redirecting the domain to `192.168.10.55`, the attacker used SSL Stripping so the victim logged in over plain HTTP instead of HTTPS. Filtering for HTTP `POST` requests to that host:
 `(http.host == "corp-login.acme-corp.local") && (http.request.method == "POST")`
 returns `1` packet (packet `2241`, `POST /login HTTP/1.1`).
@@ -140,7 +140,7 @@ returns `1` packet (packet `2241`, `POST /login HTTP/1.1`).
 **Answer**: `Secret123!`
 
 
-**Why?**
+**Why?**  
 Right-click packet `2241` (`POST /login HTTP/1.1`) and click `Follow -> HTTP Stream`.
 ![](../../assets/Pasted%20image%2020261104150748.png)
 

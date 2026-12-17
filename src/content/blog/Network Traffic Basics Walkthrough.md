@@ -31,7 +31,7 @@ In this lesson, we are presented what network analysis is and how it works. Base
 **What is the name of the technique used to smuggle C2 commands via DNS?**
 **Answer**: `DNS tunneling`
 
-**Why?**
+**Why?**  
 We are given an scenario as an example, where is mentioned: 
 
 "Threat actors could, for example, use TXT records to send Command and Control instructions to a compromised system. We can discover this by inspecting the content of the DNS queries. The packet capture fragment below shows the content of a DNS reply that contains C2 commands."![](../../assets/Pasted%20image%2020261101160429.png)
@@ -54,7 +54,7 @@ We can look for the `Content-Length` in the HTTP Response to figure out the size
 **Which attack do attackers use to try to evade an IDS?**  
 **Answer**: `fragmentation`
 
-**Why?**
+**Why?**  
 
 "*There are different variations of a fragmentation attack. For example, an attacker can create tiny fragments to evade the IDS or mess up the reassembly of fragments by using overlapping byte ranges.*"
 
@@ -65,7 +65,7 @@ We can look for the `Content-Length` in the HTTP Response to figure out the size
 **What field in the TCP header can we use to detect session hijacking?**  
 **Answer**: `sequence number`
 
-**Why?**
+**Why?**  
 "***Session hijacking** can be detected by analyzing the **sequence numbers** included in the header. If the sequence numbers are suddenly far apart, further investigation is warranted. The output below shows a series of packets captured with Wireshark.*"
 
 The example provided by TryHackMe:
@@ -76,7 +76,7 @@ The example provided by TryHackMe:
 **Which category of devices generates the most traffic in a network?**  
 **Answer**: `endpoint`
 
-**Why?**
+**Why?**  
 "_As mentioned, two network traffic sources exist: endpoint and intermediary devices. Endpoint devices take the bulk of the network bandwidth. Devices that fall under this category are servers, hosts, IoT devices, printers, lab machines, cloud resources, mobile phones, tablets, and many more._"
 
 ## Task 3.2
@@ -84,7 +84,7 @@ The example provided by TryHackMe:
 **Before an SMB session can be established, which service needs to be contacted first for authentication?**  
 **Answer**: `Kerberos`
 
-**Why?**
+**Why?**  
 We are presented with an explication on how SMB sessions works with Kerberos. It works based on an authentication model that is based on Key Distribution Center on the Domain Controller and Ticket Granting Ticket (TGT). The host then uses this ticket to establish the SMB connection. Once the SMB session is set up, the host can access the share
 
 ## Task 3.3
@@ -92,7 +92,7 @@ We are presented with an explication on how SMB sessions works with Kerberos. It
 **What does TLS stand for?**  
 **Answer**: `Transport Layer Security`
 
-**Why?**
+**Why?**  
 Transport Layer Security or short form TLS is a cryptographic protocol that secures communications over a network.
 
 ## Task 4.1
@@ -100,7 +100,7 @@ Transport Layer Security or short form TLS is a cryptographic protocol that secu
 **What is the flag found in the HTTP traffic in scenario 1? The flag has the format THM{}.**  
 **Answer**: `THM{FoundTheMalware}`
 
-**Why?**
+**Why?**  
 We are given an Malicious PS Download scenario.
 ![](../../assets/Pasted%20image%2020261101172523.png)
 
@@ -120,7 +120,7 @@ Then we can manually search each log file from the left side panel to find the h
 **What is the flag found in the DNS traffic in scenario 2? The flag has the format THM{}.**  
 **Answer**: `THM{C2CommandFound}`
 
-**Why?**
+**Why?**  
 We have an DNS Infiltration scenario.
 ![](../../assets/Pasted%20image%2020261101172439.png)
 

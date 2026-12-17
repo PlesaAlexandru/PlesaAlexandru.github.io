@@ -32,7 +32,7 @@ In this room we went over the basics of network perimeter security and how tools
 **Examine the firewall logs. Which IP address is performing the port scan?**  
 **Answer**: `203.0.113.10`
 
-**Why?**
+**Why?**  
 Looking at `firewall_logs.txt`, we can see a bunch of `BLOCK TCP` lines coming from `203.0.113.10` hitting `10.0.0.20` on different ports (`135`, `139`, `443`, `445`, `1433`, `3306`, `3389`, `5900`, `8080`), which shows a port scan.
 ![](../../assets/Pasted%20image%2020261103190004.png)
 
@@ -41,7 +41,7 @@ Looking at `firewall_logs.txt`, we can see a bunch of `BLOCK TCP` lines coming f
 **In the WAF Logs, which single source IP is responsible for all the blocked web attacks?**  
 **Answer**: `198.51.100.12`
 
-**Why?**
+**Why?**  
 If we search for `action=BLOCK` in `waf_logs.txt`, all the blocked web attacks (like XSS `<script>alert('XSS')</script>`) come from the same IP: `198.51.100.12`.
 ![](../../assets/Pasted%20image%2020261103190105.png)
 
@@ -50,7 +50,7 @@ If we search for `action=BLOCK` in `waf_logs.txt`, all the blocked web attacks (
 **In the VPN logs, how many brute-force attempts failed?**  
 **Answer**: `90`
 
-**Why?**
+**Why?**  
 In `vpn_logs.txt`, there are `135` lines in total and 2 out of every 3 lines are `FAILED_AUTH` (`135 - 135 / 3 = 90`). Searching for `FAILED_AUTH` in the file also gives `90` matches.
 ![](../../assets/Pasted%20image%2020261103190306.png)
 
@@ -59,7 +59,7 @@ In `vpn_logs.txt`, there are `135` lines in total and 2 out of every 3 lines are
 **Which suspicious IP address was found attempting the brute-force attack against the VPN gateway?**  
 **Answer**: `45.137.22.13`
 
-**Why?**
+**Why?**  
 Looking at the `FAILED_AUTH` lines in `vpn_logs.txt`, all the failed login attempts (`admin`, `administrator`, `root`, `test`, `toor`) come from `45.137.22.13`.
 ![](../../assets/Pasted%20image%2020261103190440.png)
 
@@ -68,7 +68,7 @@ Looking at the `FAILED_AUTH` lines in `vpn_logs.txt`, all the failed login attem
 **Examine the firewall logs. What external IP performed the most reconnaissance?**  
 **Answer**: `203.0.113.45`
 
-**Why?**
+**Why?**  
 In Splunk, we filter for blocked firewall traffic with:
 `index="network_logs" sourcetype=firewall_logs action=BLOCK`
 Clicking on `src_ip` on the left panel shows `203.0.113.45` at the top with `279` blocked events (`79.487%`).
@@ -88,7 +88,7 @@ Using the same search (`index="network_logs" sourcetype=firewall_logs action=BLO
 **Which username was targeted in VPN logs?**  
 **Answer**: `svc_backup`
 
-**Why?**
+**Why?**  
 We search the VPN logs in Splunk with:
 `index="network_logs" sourcetype=vpn_logs`
 ![](../../assets/Pasted%20image%2020261103191501.png)
@@ -101,7 +101,7 @@ Checking the `username` field on the left shows `svc_backup` with `135` events (
 **What internal IP was assigned after successful VPN login?**  
 **Answer**: `10.8.0.23`
 
-**Why?**
+**Why?**  
 We add `result=SUCCESS username=svc_backup` to the search (`index="network_logs" sourcetype=vpn_logs result=SUCCESS username=svc_backup`) and check `assigned_ip`, which gives us `10.8.0.23`.
 ![](../../assets/Pasted%20image%2020261103191725.png)
 
@@ -110,7 +110,7 @@ We add `result=SUCCESS username=svc_backup` to the search (`index="network_logs"
 **Which port was used for lateral SMB attempts?**  
 **Answer**: `445`
 
-**Why?**
+**Why?**  
 Searching the firewall logs for traffic coming from the VPN IP (`src_ip="10.8.0.23"`) shows `ALLOW` connections to internal hosts like `10.0.0.51` on `dst_port: 445` (SMB).
 ![](../../assets/Pasted%20image%2020261103192254.png)
 
@@ -119,7 +119,7 @@ Searching the firewall logs for traffic coming from the VPN IP (`src_ip="10.8.0.
 **In the IDS logs, which host beaconed to the C2?**  
 **Answer**: `10.0.0.60`
 
-**Why?**
+**Why?**  
 Filtering the IDS logs for the C2 alert (`index="network_logs" sourcetype=ids_logs alert="ET TROJAN Possible C2 Beaconing"`) gives `80` events, all coming from `src_ip: 10.0.0.60`.
 ![](../../assets/Pasted%20image%2020261103192504.png)
 
@@ -128,7 +128,7 @@ Filtering the IDS logs for the C2 alert (`index="network_logs" sourcetype=ids_lo
 **During the investigation, which IP was observed to be associated with C2?**  
 **Answer**: `198.51.100.77`
 
-**Why?**
+**Why?**  
 In the same `ET TROJAN Possible C2 Beaconing` events, looking at `dst_ip` shows the external C2 server IP is `198.51.100.77` on port `4444`.
 ![](../../assets/Pasted%20image%2020261103192643.png)
 
@@ -137,6 +137,6 @@ In the same `ET TROJAN Possible C2 Beaconing` events, looking at `dst_ip` shows 
 **Which host showed the exfiltration attempts?**  
 **Answer**: `10.0.0.51`
 
-**Why?**
+**Why?**  
 Filtering the IDS logs with `index="network_logs" sourcetype=ids_logs classification="Potential Data Exfiltration"` returns `60` alerts (`ET INFO Possible HTTP POST Large Upload`) where `src_ip` is `10.0.0.51`.
 ![](../../assets/Pasted%20image%2020261103192745.png)

@@ -32,7 +32,7 @@ In this room, we investigate suspicious IP addresses and domains using DNS looku
 
 **Answer**: `Cloudflare`
 
-**Why?**
+**Why?**  
 Looking up `purematrixa.com` on `NsLookup.io` shows that its `A` records (`188.114.96.0` and `188.114.97.0`) resolve to `AS13335` with the `AS name` **`Cloudflare`**, meaning the domain is proxied behind Cloudflare's CDN.
 
 ![](../../assets/Pasted%20image%2020261112002517.png)
@@ -42,7 +42,7 @@ Looking up `purematrixa.com` on `NsLookup.io` shows that its `A` records (`188.1
 
 **Answer**: `1 days old` (or `1`)
 
-**Why?**
+**Why?**  
 Checking the WHOIS record for `Purematrixa.com` under **Domain Profile -> Dates** reveals that the domain is **`1 days old`** (`Domain Status: Never Registered Before`), which is a classic indicator of a newly registered domain (NRD) stood up specifically for a phishing or malware campaign.
 
 ![](../../assets/Pasted%20image%2020261112005232.png)
@@ -52,7 +52,7 @@ Checking the WHOIS record for `Purematrixa.com` under **Domain Profile -> Dates*
 
 **Answer**: `8`
 
-**Why?**
+**Why?**  
 Searching `2.58.56.50` on VirusTotal shows **`8/91`** security vendors flagging the IP address as malicious, along with a negative community score of `-39`.
 
 ![](../../assets/Pasted%20image%2020261112010612.png)
@@ -62,7 +62,7 @@ Searching `2.58.56.50` on VirusTotal shows **`8/91`** security vendors flagging 
 
 **Answer**: `Remcos`
 
-**Why?**
+**Why?**  
 Switching to the **Community** tab on VirusTotal shows a comment from `drb_ra` noting `Remcos Found / C2: 2[.]58[.]56[.]50:2404` with the tags `#c2 #Remcos`.
 
 ![](../../assets/Pasted%20image%2020261112042454.png)
@@ -72,7 +72,7 @@ Switching to the **Community** tab on VirusTotal shows a comment from `drb_ra` n
 
 **Answer**: `1337 Services GmbH` (or `AS210558`)
 
-**Why?**
+**Why?**  
 Both the VirusTotal header and the community comment identify the Autonomous System as `AS 210558` (**`1337 Services GmbH`**).
 
 ![](../../assets/Pasted%20image%2020261112042608.png)
@@ -82,7 +82,7 @@ Both the VirusTotal header and the community comment identify the Autonomous Sys
 
 **Answer**: `Server Hosting, Tor services`
 
-**Why?**
+**Why?**  
 Inspecting the ASN profile page under **Tags** shows two infrastructure tags assigned to this provider: **`Server Hosting`** and **`Tor services`**.
 
 ![](../../assets/Pasted%20image%2020261112042651.png)
@@ -92,7 +92,7 @@ Inspecting the ASN profile page under **Tags** shows two infrastructure tags ass
 
 **Answer**: `9`
 
-**Why?**
+**Why?**  
 Opening the Censys host report for `64.89.160.44` shows **`9 Total Services`** listed under the **Summary** section.
 
 ![](../../assets/Pasted%20image%2020261112044824.png)
@@ -102,7 +102,7 @@ Opening the Censys host report for `64.89.160.44` shows **`9 Total Services`** l
 
 **Answer**: `1000, 7777` (and `3389 / RDP`)
 
-**Why?**
+**Why?**  
 Looking closely at the 9 exposed services (`135 / DCERPC`, `139 / NETBIOS`, `445 / SMB`, `1000 / UNKNOWN`, `3389 / RDP`, `7777 / UNKNOWN`, and three `VALVE` game ports), we see `3389 / RDP` (explaining the `REMOTE_ACCESS` tag) alongside two suspicious `UNKNOWN` TCP services on ports **`1000`** and **`7777`**.
 
 ![](../../assets/Pasted%20image%2020261112044844.png)
@@ -112,7 +112,7 @@ Looking closely at the 9 exposed services (`135 / DCERPC`, `139 / NETBIOS`, `445
 
 **Answer**: `AsyncRAT` (or `AsyncRAT Server`)
 
-**Why?**
+**Why?**  
 Scrolling down to the `UNKNOWN 1000 / TCP` service details in Censys and inspecting the self-signed TLS **Certificate** reveals `Subject DN: CN=AsyncRAT Server` and `Issuer DN: CN=AsyncRAT Server`.
 
 ![](../../assets/Pasted%20image%2020261112044951.png)
@@ -122,7 +122,7 @@ Scrolling down to the `UNKNOWN 1000 / TCP` service details in Censys and inspect
 
 **Answer**: `DcRat`
 
-**Why?**
+**Why?**  
 Inspecting the TLS certificate on the other unknown port (`7777 / TCP`) reveals `Subject DN: CN=DcRat` and `Issuer DN: CN=DcRat Server, OU=qwqdanchun, O=DcRat By qwqdanchun, L=SH, C=CN`.
 
 ![](../../assets/Pasted%20image%2020261112045013.png)
@@ -132,7 +132,7 @@ Inspecting the TLS certificate on the other unknown port (`7777 / TCP`) reveals 
 
 **Answer**: `Yea`
 
-**Why?**
+**Why?**  
 Even though the geolocation city (`London`) matches the user's normal location, logging into corporate infrastructure from a commercial anonymizing VPN provider like **Mullvad VPN** (rather than a residential ISP or corporate VPN) is a strong indicator of an attacker attempting to blend in with the user's region while masking their real origin IP. As the room note highlights after answering, no single tool catches every VPN, so we always correlate ASN/VPN context with behavioral signals.
 
 ![](../../assets/Pasted%20image%2020261112045315.png)
@@ -143,7 +143,7 @@ Even though the geolocation city (`London`) matches the user's normal location, 
 
 **Answer**: `35.188.105.97`
 
-**Why?**
+**Why?**  
 Searching `raytracingengine.com` in the **WHOIS Domain Lookup** tool immediately shows `IP Address: 35.188.105.97`.
 
 ![](../../assets/Pasted%20image%2020261112045556.png)
@@ -153,7 +153,7 @@ Searching `raytracingengine.com` in the **WHOIS Domain Lookup** tool immediately
 
 **Answer**: `Google LLC` (or `GOOGLE-CLOUD-PLATFORM` / `AS396982`)
 
-**Why?**
+**Why?**  
 Checking **Network and Geolocation** for `35.188.105.97` shows `WHOIS Network: Google LLC (GOOGLE-CLOUD)` and `Autonomous System: 35.188.96.0/20 GOOGLE-CLOUD-PLATFORM - Google LLC (396982), US`, located in `Council Bluffs, United States (US)`.
 
 ![](../../assets/Pasted%20image%2020261112045705.png)
@@ -163,7 +163,7 @@ Checking **Network and Geolocation** for `35.188.105.97` shows `WHOIS Network: G
 
 **Answer**: `San Mateo, California`
 
-**Why?**
+**Why?**  
 Looking at the **Address** field in the WHOIS record for `raytracingengine.com` shows **`San Mateo, California, US`**.
 
 ![](../../assets/Pasted%20image%2020261112045739.png)
@@ -173,7 +173,7 @@ Looking at the **Address** field in the WHOIS record for `raytracingengine.com` 
 
 **Answer**: `Created: 2/21/2026` / `Updated: 6/1/2026` / `Expires: 2/21/2027`
 
-**Why?**
+**Why?**  
 In the **Important Dates** box of the WHOIS lookup, we find:
 - **Created**: `2/21/2026`
 - **Updated**: `6/1/2026`
@@ -186,7 +186,7 @@ In the **Important Dates** box of the WHOIS lookup, we find:
 
 **Answer**: `prohomedevelopers.com, www.mycdn.moe, mycdn.moe, api.mycdn.moe` / `Canonical Linux` / `11`
 
-**Why?**
+**Why?**  
 Searching `35.188.105.97` in Censys reveals the full host profile:
 - **Forward DNS**: `prohomedevelopers.com`, `www.mycdn.moe`, `mycdn.moe`, `api.mycdn.moe`
 - **OS**: `Canonical Linux`
