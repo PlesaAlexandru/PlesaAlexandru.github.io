@@ -200,6 +200,7 @@
   },
   "active": "98f2b2abd72ba5e3",
   "lastOpenFiles": [
+    "public/image/netdiscov.png",
     "src/content/blog/NetworkMiner Walkthrough.md",
     "src/content/blog/Network Traffic Basics Walkthrough.md",
     "src/content/blog/Network Security Essentials Walkthrough.md",
@@ -237,7 +238,6 @@
     "Backup/TO BE DONE/OSINT IRONFORGE Walkthrough.md",
     "Backup/TO BE DONE/IDS Fundamentals Walkthrough.md",
     "Backup/Wireshark Traffic Analysis Walkthrough 1.md",
-    "Backup/Notes threat hunting.md",
     "Backup/Projects",
     "Backup/TO BE DONE/Writeups TO BE DONE",
     "Backup/TO BE DONE/DONE",
