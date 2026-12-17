@@ -1,7 +1,7 @@
 ---
 title: Network Security Essentials Walkthrough
 description: Learn about key aspects of network security essentials and how to monitor and protect against adversaries.
-pubDate: 2026-11-03
+pubDate: 2026-11-04
 categories:
   - SOC
   - Walkthrough
@@ -9,7 +9,7 @@ categories:
   - Network
 tags:
   - Lessons
-image: /image/networksecess.png
+image: /image/netdiscov.png
 ---
 ---
 ## Summary

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "src/content/blog/NetworkMiner Walkthrough.md",
+                "file": "src/content/blog/Network Security Essentials Walkthrough.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "NetworkMiner Walkthrough"
+              "title": "Network Security Essentials Walkthrough"
             }
           }
         ]
@@ -198,8 +198,12 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "d9c2818928c03d6f",
+  "active": "98f2b2abd72ba5e3",
   "lastOpenFiles": [
+    "src/content/blog/NetworkMiner Walkthrough.md",
+    "src/content/blog/Network Traffic Basics Walkthrough.md",
+    "src/content/blog/Network Security Essentials Walkthrough.md",
+    "Backup/TO BE DONE/DONE/Network Discovery Detection Walkthrough.md",
     "Backup/TO BE DONE/DONE/Alert Triage With Elastic Walkthrough.md",
     "Backup/TO BE DONE/DONE/Boogeyman 3 Walkthrough.md",
     "Backup/TO BE DONE/DONE/Boogeyman 1 Walkthrough.md",
@@ -234,11 +238,7 @@
     "Backup/TO BE DONE/IDS Fundamentals Walkthrough.md",
     "Backup/Wireshark Traffic Analysis Walkthrough 1.md",
     "Backup/Notes threat hunting.md",
-    "Backup/Template Walkthrough.md",
-    "Backup/TO BE DONE/Writeups TO BE DONE/Benign.md",
-    "src/content/blog/NetworkMiner Walkthrough.md",
     "Backup/Projects",
-    "Backup/TO BE DONE/DONE/Linux Threat Detection 1 Walkthrough.md",
     "Backup/TO BE DONE/Writeups TO BE DONE",
     "Backup/TO BE DONE/DONE",
     "src/content/blog/Snapped Phish-ing Line Writeup.mdx",
